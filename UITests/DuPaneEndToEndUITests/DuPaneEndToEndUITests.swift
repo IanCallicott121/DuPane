@@ -336,6 +336,53 @@ final class DuPaneEndToEndUITests: DuPaneTestCase {
     }
 
     @MainActor
+    func testMediumSettingsNavigationRetainsAllControls() throws {
+        launchApp()
+        app.typeKey(",", modifierFlags: .command)
+
+        XCTAssertTrue(app.staticTexts["General"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["File operations"].exists)
+        XCTAssertTrue(app.staticTexts["Command Runner"].exists)
+        XCTAssertTrue(app.buttons["settings-toggle-confirm-before-deleting-files"].exists)
+        XCTAssertTrue(app.buttons["settings-toggle-show-custom-command-warning"].exists)
+
+        let sections: [(String, [String])] = [
+            ("display", ["File list", "Dates", "Toolbar"]),
+            ("appearance", ["Interface style", "Colour theme", "Appearance mode"]),
+            ("sidebar", ["Sidebar sections", "Places"]),
+            ("network", ["Network sidebar", "Network locations"]),
+            ("startup", ["Startup folders", "Left pane", "Right pane"])
+        ]
+
+        for (section, labels) in sections {
+            let sectionButton = app.buttons["settings-section-\(section)"]
+            XCTAssertTrue(sectionButton.waitForExistence(timeout: 2), "Missing settings section \(section)")
+            sectionButton.click()
+
+            for label in labels {
+                XCTAssertTrue(
+                    app.staticTexts[label].waitForExistence(timeout: 2),
+                    "Missing \(label) in settings section \(section)"
+                )
+            }
+        }
+
+        XCTAssertTrue(app.buttons["settings-toggle-show-hidden-files"].exists)
+        XCTAssertTrue(app.buttons["settings-toggle-show-toolbar-button-labels"].exists)
+        XCTAssertTrue(app.buttons["settings-toggle-show-places"].exists)
+        XCTAssertTrue(app.buttons["settings-toggle-show-mounted-volumes"].exists)
+        XCTAssertTrue(app.buttons["settings-toggle-discover-servers-automatically"].exists)
+
+        let hiddenFilesToggle = app.buttons["settings-toggle-show-hidden-files"]
+        XCTAssertTrue(hiddenFilesToggle.exists)
+        let initialValue = hiddenFilesToggle.value as? String
+        hiddenFilesToggle.click()
+        XCTAssertNotEqual(hiddenFilesToggle.value as? String, initialValue)
+        hiddenFilesToggle.click()
+        XCTAssertEqual(hiddenFilesToggle.value as? String, initialValue)
+    }
+
+    @MainActor
     func testCriticalCopyConflictDialogResolvesOverwriteSkipAndKeepBoth() throws {
         try fixture.writeFile(named: "overwrite-conflict.txt", contents: "incoming overwrite", in: fixture.leftPaneURL)
         try fixture.writeFile(named: "overwrite-conflict.txt", contents: "existing overwrite", in: fixture.rightPaneURL)

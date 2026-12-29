@@ -6,10 +6,9 @@
 pending. Column-picker behavior, Cmd-V routing and repeated Escape dismissal for New File,
 New Folder and Go to Folder were previously verified on a local build.
 
-## Action Items
-### App
-
-### Manual
+## Action Item
+- add a new feature, if right-click on white space in a pane, so not on a file / folder then it would be good to have some options. So firstly give me some ideas on what options could be used in this scenario?
+- add a new feature, In the right-click file/folder, now also show the size
 
 ## Decisions
 

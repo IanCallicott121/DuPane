@@ -1067,7 +1067,7 @@
 
       <div class="callout info">
         <div class="callout-icon">ℹ️</div>
-        <p><strong>Tab persistence:</strong> Pinned tabs restore their captured folder on launch even when the pane uses Default or Fixed Folder startup mode. When startup mode is set to <strong>Remember last folder</strong> (Settings → Startup folders), all open tabs — not just pinned ones — are saved across restarts, including their custom names, pinned state, and tab order.</p>
+        <p><strong>Tab persistence:</strong> Pinned tabs restore their captured folder on launch even when the pane uses Default or Fixed Folder startup mode. When startup mode is set to <strong>Remember last folder</strong> (Settings → Startup), all open tabs — not just pinned ones — are saved across restarts, including their custom names, pinned state, and tab order.</p>
       </div>
 
       <h3>Native macOS Window Tabs</h3>
@@ -1086,7 +1086,7 @@
       <p>To resize the sidebar, drag the divider between the sidebar and the file panes left or right. The width is saved and restored across restarts. Minimum width is 120 pt, maximum 320 pt.</p>
 
       <h3>Places</h3>
-      <p>The <strong>Places</strong> section shows fixed system locations for instant one-click access: Home, Applications, Desktop, Documents, and Downloads. If <strong>iCloud Drive</strong> or <strong>OneDrive</strong> is configured on your Mac, those folders also appear here automatically. You can choose which locations appear in <strong>Settings → Sidebar places</strong> — each can be toggled on or off independently.</p>
+      <p>The <strong>Places</strong> section shows fixed system locations for instant one-click access: Home, Applications, Desktop, Documents, and Downloads. If <strong>iCloud Drive</strong> or <strong>OneDrive</strong> is configured on your Mac, those folders also appear here automatically. You can choose which locations appear in <strong>Settings → Sidebar → Places</strong> — each can be toggled on or off independently.</p>
 
       <h3>Recents</h3>
       <p>The <strong>Recents</strong> section automatically tracks the last 12 folders you navigated to in either pane — no configuration needed. The most recently visited folder appears at the top. Right-click any recent item to remove it, or click <strong>Clear Recents</strong> to reset the entire list.</p>
@@ -1097,7 +1097,7 @@
       <p>The <strong>Locations</strong> section appears automatically when external drives are attached — USB drives, Thunderbolt drives, SD cards, and optical media. Click any entry to navigate the active pane to the drive root. Right-click for <strong>Eject</strong> to unmount the drive cleanly. The section disappears when no external drives are connected.</p>
 
       <h3>Network</h3>
-      <p>When <strong>Settings → Sidebar → Show Network section</strong> is enabled (the default), a <strong>Network</strong> section appears at the bottom of the sidebar. Each sub-feature can be toggled individually in <strong>Settings → Network</strong>.</p>
+      <p>When <strong>Settings → Sidebar → Show Network</strong> is enabled (the default), a <strong>Network</strong> section appears at the bottom of the sidebar. Each sub-feature can be toggled individually in <strong>Settings → Network</strong>.</p>
 
       <h4>Mounted network volumes</h4>
       <p>Any currently-mounted network share (SMB, AFP, NFS, WebDAV, etc.) appears in the Network section with its volume name. Click an entry to navigate the active pane to the share root. Right-click a mounted share for <strong>Open in Pane</strong>, <strong>Pin to Network Sidebar</strong>, or <strong>Eject</strong> (which unmounts it). The list updates automatically when shares are mounted or unmounted. Toggle with <strong>Settings → Network → Show mounted network volumes</strong>.</p>
@@ -1556,6 +1556,10 @@
           <td>Skip confirmation for directories</td><td>Off</td>
           <td>Delete folders without a confirmation dialog. Directories always show an item count in the alert as an extra safeguard.</td>
         </tr>
+        <tr>
+          <td>Show custom command warning</td><td>On</td>
+          <td>Shows a warning before running a command entered manually in Command Runner. The preference is available under Settings → General.</td>
+        </tr>
       </table>
 
       <div class="callout info">
@@ -1602,7 +1606,7 @@
       <p><strong>Hidden-item settings work independently in both panes:</strong> with both options off, hidden files and folders stay hidden. Turning on <strong>Show hidden folders</strong> reveals hidden folders while keeping hidden files hidden. Turning on <strong>Show hidden files</strong> reveals all hidden items, including hidden folders, so enabling both options does not reveal anything extra.</p>
 
       <h3>Appearance</h3>
-      <p>Choose a theme from the <strong>Theme</strong> picker in Settings → Appearance. Changes apply instantly across the whole app.</p>
+      <p>Choose a theme from the <strong>Colour theme</strong> picker in Settings → Appearance. Changes apply instantly across the whole app.</p>
       <table class="shortcut-table">
         <thead><tr><th>Theme</th><th>Palette</th><th>Accent</th></tr></thead>
         <tr><td><strong>System</strong></td><td>Uses macOS styling</td><td>System blue</td></tr>
@@ -1612,7 +1616,7 @@
         <tr><td><strong>Fire</strong></td><td>Red/brown</td><td>Fire red (#E8421A)</td></tr>
         <tr><td><strong>Vivid</strong></td><td>Purple</td><td>Electric purple (#9900E6)</td></tr>
       </table>
-      <p>The separate <strong>Mode</strong> picker controls light/dark appearance: <strong>System</strong> follows macOS, while <strong>Light</strong> and <strong>Dark</strong> force that appearance.</p>
+      <p>The separate <strong>Appearance mode</strong> picker controls light/dark appearance: <strong>System</strong> follows macOS, while <strong>Light</strong> and <strong>Dark</strong> force that appearance.</p>
 
       <h3>Sidebar</h3>
       <table class="shortcut-table">
@@ -1633,7 +1637,7 @@
       <p>Within the Places section, each individual location can be toggled on or off independently. Available locations: <strong>Home</strong>, <strong>Applications</strong>, <strong>Desktop</strong>, <strong>Documents</strong>, <strong>Downloads</strong>. <strong>iCloud Drive</strong> and <strong>OneDrive</strong> appear as additional options when those services are configured on your Mac — both are enabled by default if present.</p>
 
       <h3>Network</h3>
-      <p>The Network settings subsection appears when <strong>Show Network section</strong> is enabled. These options control which network information appears in the sidebar and whether DuPane reconnects pinned servers at launch.</p>
+      <p>The Network category is always available in Settings. Its network-location options become active when <strong>Show Network section</strong> is enabled. These options control which network information appears in the sidebar and whether DuPane reconnects pinned servers at launch.</p>
       <table class="shortcut-table">
         <thead><tr><th>Setting</th><th>Default</th><th>Description</th></tr></thead>
         <tr>
